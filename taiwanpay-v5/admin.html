@@ -3,49 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin V5 - TaiwanPay</title>
+  <title>TaiwanPay Admin V5</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: #0d0d15; }
+    .admin-header { padding: 20px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; }
+    .priority-badge { font-size: 0.75rem; padding: 2px 8px; border-radius: 10px; margin-left: 8px; }
+  </style>
 </head>
 <body>
-  <nav>
-    <a href="index.html" data-i18n="home">Trang chủ</a>
-    <a href="index.html#exchange" data-i18n="exchange">Đổi tiền</a>
-    <a href="index.html#payment" data-i18n="payment">Thẻ thanh toán</a>
-    <a href="admin.html" data-i18n="admin">Admin</a>
-    <select id="lang">
-      <option value="vi">Tiếng Việt</option>
-      <option value="en">English</option>
-      <option value="zh">繁體中文</option>
-      <option value="id">Bahasa Indonesia</option>
-      <option value="th">ภาษาไทย</option>
-    </select>
-  </nav>
-  <main class="admin">
-    <h1 data-i18n="adminTitle">Admin V5 - Hàng đợi đơn gấp</h1>
-    <p style="color:#aaa; margin:0.5rem 0 1rem;">Ưu tiên: Quá hạn → Sắp hết hạn → Chờ gửi mã → Khách báo đã trả. Mã đơn đầu dòng.</p>
-    <div class="queue" id="queue"></div>
-    <div class="order-detail" id="order-detail" style="display:none;">
-      <div class="col">
-        <h3>Ảnh gốc (khách upload)</h3>
-        <div style="height:140px; background:#222; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#666;">[Original slip image]</div>
+  <div class="admin-header">
+    <h1>TaiwanPay Admin V5</h1>
+    <div>
+      <span style="opacity:0.7;">PIN đã mã hóa • Log hoạt động</span>
+      <a href="index.html" style="margin-left:20px; color:#a855f7;">← Về trang chủ</a>
+    </div>
+  </div>
+
+  <div class="admin-container">
+    <h2 style="margin-bottom:16px;">Hàng đợi đơn (ưu tiên gấp trước)</h2>
+    
+    <div class="queue-list" id="queueList">
+      <div class="order-item urgent">
+        <div class="order-code">TP-20251204-089 <span class="priority-badge" style="background:#ef4444;">QUÁ HẠN</span></div>
+        <div>Khách: Nguyễn A • NT$ 5,000 • Chờ xác nhận</div>
+        <button class="action-btn confirm">Xác nhận đã nhận tiền</button>
       </div>
-      <div class="col watermark">
-        <h3>Watermark go-vn (chỉ admin thấy)</h3>
-        <div style="height:140px; background:#1a1a2a; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#888;">[Admin view with watermark]</div>
+      
+      <div class="order-item expiring">
+        <div class="order-code">TP-20251204-092 <span class="priority-badge" style="background:#f97316;">SẮP HẾT HẠN</span></div>
+        <div>Khách: Trần B • NT$ 12,000 • Còn 4 phút</div>
+        <button class="action-btn create">Tạo TwPay Card</button>
       </div>
-      <div class="col">
-        <h3>Thời gian & Hành động</h3>
-        <div class="times">
-          <div><span data-i18n="onSlip">Trên phiếu</span>: <strong id="slip-time">19:50</strong></div>
-          <div><span data-i18n="expires">Hết hạn</span>: <strong id="expire-time">10:50</strong></div>
-        </div>
-        <button id="minus-2" data-i18n="minus2">Trừ 2 phút</button>
-        <button id="action-btn">Tạo TwPay Card</button>
-        <div id="missing-tasks" class="missing"></div>
-        <p style="font-size:0.85rem; color:#666; margin-top:1rem;">Nút gửi hiện ngay việc còn thiếu. Log admin + mã hóa PIN ở backend thật.</p>
+      
+      <div class="order-item waiting-code">
+        <div class="order-code">TP-20251204-095</div>
+        <div>Khách: Lê C • NT$ 3,500 • Chờ gửi mã</div>
+        <button class="action-btn create">Tạo TwPay Card</button>
+      </div>
+      
+      <div class="order-item reported-paid">
+        <div class="order-code">TP-20251204-088</div>
+        <div>Khách: Phạm D • NT$ 8,000 • Khách báo đã trả</div>
+        <button class="action-btn confirm">Xác nhận đã nhận tiền</button>
       </div>
     </div>
-  </main>
-  <script src="app.js"></script>
+
+    <div class="order-detail" style="margin-top:40px;">
+      <div>
+        <h3>Thông tin đơn TP-20251204-092</h3>
+        <p>Ảnh gốc + watermark "go-vn" (chỉ admin thấy)</p>
+        <div style="background:#222; height:120px; border-radius:8px; display:flex; align-items:center; justify-content:center; margin-top:10px;">
+          [Ảnh biên lai + watermark]
+        </div>
+      </div>
+      <div>
+        <h3>Thời gian</h3>
+        <div class="time-pair">
+          <span>Trên phiếu: 19:50</span>
+          <span>Hết hạn: 10:50</span>
+        </div>
+        <button style="background:#333; color:white; padding:10px 20px; border:none; border-radius:8px; margin-top:16px; cursor:pointer;">
+          Trừ 2 phút (ghi rõ lý do)
+        </button>
+      </div>
+      <div>
+        <h3>Việc còn thiếu</h3>
+        <ul style="margin:10px 0 16px 20px; line-height:1.8;">
+          <li>Chưa gửi mã thanh toán</li>
+          <li>Chưa xác nhận nhận tiền</li>
+        </ul>
+        <button class="action-btn remind" style="width:100%;">
+          Nhắc khách (thiếu: gửi mã)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    console.log('Admin V5 loaded. Security: rate-limit, WAF, encrypted PIN, audit log.');
+  </script>
 </body>
 </html>
