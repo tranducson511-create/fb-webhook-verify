@@ -5,73 +5,85 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TaiwanPay - Gửi tiền Đài Loan - Việt Nam</title>
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 </head>
 <body>
-  <nav>
-    <a href="#hero" data-i18n="home">Trang chủ</a>
-    <a href="#exchange" data-i18n="exchange">Đổi tiền</a>
-    <a href="#payment" data-i18n="payment">Thẻ thanh toán</a>
-    <a href="admin.html" data-i18n="admin">Admin</a>
-    <select id="lang">
-      <option value="vi">Tiếng Việt</option>
-      <option value="en">English</option>
-      <option value="zh">繁體中文</option>
-      <option value="id">Bahasa Indonesia</option>
-      <option value="th">ภาษาไทย</option>
-    </select>
-  </nav>
+  <div class="lang-switch" id="langSwitch"></div>
 
-  <header class="hero" id="hero">
+  <!-- Homepage -->
+  <section class="hero" id="homePage">
+    <div class="fog fog-1"></div>
+    <div class="fog fog-2"></div>
+    <div class="fog fog-3"></div>
     <div class="taipei-101"></div>
-    <div class="iphones">
-      <div class="iphone orange1"></div>
-      <div class="iphone orange2"></div>
-      <div class="iphone orange3"></div>
+    
+    <div class="logo-container">
+      <div class="logo">TaiwanPay</div>
     </div>
-    <div class="fog"></div>
-    <div class="logo-neon">TaiwanPay</div>
-    <p style="z-index:2; margin-top:0.5rem; opacity:0.85; max-width:520px; text-align:center;" data-i18n="desc">Gửi tiền nhanh chóng giữa Đài Loan và Việt Nam.</p>
-    <a href="#exchange" class="btn-orange" data-i18n="cta">Gửi tiền ngay</a>
-  </header>
-
-  <section id="exchange" class="exchange">
-    <h2 data-i18n="exchangeTitle">Đổi tiền</h2>
-    <div class="direction">
-      <button id="dir-tw-vn" class="active" data-i18n="twToVn">Đài → Việt</button>
-      <button id="dir-vn-tw" data-i18n="vnToTw">Việt → Đài</button>
+    
+    <h1 style="font-size: 1.8rem; text-align: center; max-width: 500px; margin-bottom: 10px;" data-i18n="hero_title">
+      Gửi tiền nhanh từ Đài Loan về Việt Nam
+    </h1>
+    <p style="opacity: 0.8; margin-bottom: 20px;" data-i18n="hero_sub">An toàn • Tốc độ • Minh bạch</p>
+    
+    <div class="phones">
+      <div class="phone"></div>
+      <div class="phone"></div>
+      <div class="phone"></div>
     </div>
-    <div class="amount-large" id="you-pay">10,150 NT$</div>
-    <div class="labels">
-      <span data-i18n="youPay">Bạn trả</span>
-      <span data-i18n="fee">Phí NT$150</span>
-      <span id="recipient-amount">8,200,000 ₫</span>
-      <span data-i18n="recipient">Người nhận</span>
-    </div>
-    <div class="quote-lock">
-      <button id="lock-quote" data-i18n="lockQuote">Khóa báo giá</button>
-      <span id="quote-status" style="margin-left:0.8rem; color:#aaa;"></span>
-    </div>
-    <p id="rate-info">Tỷ giá demo: 1 NT$ ≈ 820 VND · Phí cố định NT$150</p>
-    <button class="btn-orange" style="margin-top:1.5rem;" onclick="document.getElementById('payment').scrollIntoView({behavior:'smooth'})">Tiếp tục thanh toán</button>
+    
+    <a href="#" class="cta-btn" id="ctaSend" data-i18n="cta_send">Gửi tiền ngay</a>
   </section>
 
-  <section id="payment" class="payment-card">
-    <h2 data-i18n="paymentTitle">Thẻ thanh toán</h2>
-    <div class="barcode-container">
-      <svg id="barcode1"></svg>
-      <svg id="barcode2"></svg>
-      <svg id="barcode3"></svg>
+  <!-- Exchange page (hidden by default) -->
+  <section id="exchangePage" style="display:none; padding: 40px 16px;">
+    <div class="exchange-page">
+      <div class="direction-toggle">
+        <button class="active" id="dirTWVN" data-i18n="dir_tw_vn">Đài → Việt</button>
+        <button id="dirVNTW" data-i18n="dir_vn_tw">Việt → Đài</button>
+      </div>
+      
+      <div style="text-align:center; opacity:0.7;" data-i18n="you_pay">Bạn trả</div>
+      <div class="big-number" id="youPay">NT$ 10,000</div>
+      
+      <div class="rate-row">
+        <span data-i18n="fee">Phí</span>
+        <strong>NT$ 150</strong>
+      </div>
+      <div class="rate-row">
+        <span data-i18n="recipient_gets">Người nhận nhận</span>
+        <strong id="recipientGet">₫ 8,450,000</strong>
+      </div>
+      
+      <div class="lock-quote" data-i18n="quote_locked">
+        Báo giá khóa 5 phút • Tỷ giá hiện tại
+      </div>
+      
+      <button class="cta-btn" style="width:100%; margin-top:10px;" data-i18n="confirm_exchange">Xác nhận đổi tiền</button>
     </div>
-    <button class="btn-white" data-i18n="showStaff">Đưa màn hình cho nhân viên</button>
-    <div class="cashier-text">我要繳費，條碼在這裡。</div>
-    <div class="timer" id="timer">28:45</div>
-    <p style="color:#aaa; font-size:0.9rem;">Đồng hồ đếm ngược đúng phút · &lt;30 phút cam · &lt;5 phút đỏ</p>
   </section>
 
-  <footer style="text-align:center; padding:2rem; color:#666; font-size:0.85rem;">
-    TaiwanPay V5 static · Sẵn sàng deploy Hostinger public_html qua File Manager
-  </footer>
+  <!-- Payment card page -->
+  <section id="paymentPage" style="display:none; padding: 40px 16px;">
+    <div class="payment-card">
+      <h2 style="margin-bottom:10px;" data-i18n="payment_title">Thẻ thanh toán</h2>
+      <div class="barcode-container">
+        <div class="barcode-row">151001K5G</div>
+        <div class="barcode-visual"></div>
+        <div class="barcode-row">00MRT261001ARMJK</div>
+        <div class="barcode-visual"></div>
+        <div class="barcode-row">035782000001150</div>
+        <div class="barcode-visual"></div>
+      </div>
+      
+      <button class="show-to-staff" id="showStaffBtn" data-i18n="show_to_staff">Đưa màn hình cho nhân viên</button>
+      
+      <div class="chinese-instruction">我要繳費，條碼在這裡。</div>
+      
+      <div class="countdown" id="countdown">29:45</div>
+      <p style="font-size:0.9rem; opacity:0.7;" data-i18n="countdown_note">Thời gian còn lại để thanh toán</p>
+    </div>
+  </section>
+
   <script src="app.js"></script>
 </body>
 </html>

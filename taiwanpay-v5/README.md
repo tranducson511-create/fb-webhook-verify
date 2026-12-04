@@ -1,45 +1,37 @@
-# TaiwanPay V5 — Static HTML/CSS/JS for Hostinger Shared Hosting
+# TaiwanPay V5 - Static Deploy (Hostinger)
 
-Bản tĩnh (không React/Node). Phù hợp Hostinger shared hosting PHP hiện tại (`public_html`).
+**Phiên bản tĩnh HTML/CSS/JS** phù hợp với Hostinger shared hosting (public_html PHP).  
+**Không** dùng React/Node build. Deploy bằng File Manager hPanel.
 
-**Bàn giao hoàn tất cho Quyên bot — V5 static ready.**
+## Các file trong thư mục này
 
-## Files trong `taiwanpay-v5/`
+- `index.html` — Trang chủ (neon tím logo, 101 Taipei bóng mờ, 3 iPhone cam nghiêng 30°, nút Gửi tiền ngay cam rực, sương mờ)
+- `style.css` — Toàn bộ style
+- `app.js` — Logic + 5 ngôn ngữ (VI, EN, 繁中, ID, TH). Câu thu ngân luôn tiếng Trung.
+- `admin.html` — Admin V5 (hàng đợi ưu tiên, mã đơn đầu dòng, nút theo việc, 3 cột, watermark chỉ admin, 2 giờ cạnh nhau, nút Trừ 2 phút rõ, việc thiếu hiện trên nút)
+- `README.md` — File này
 
-- `index.html` — Trang chủ đầy đủ: neon tím quanh logo, Taipei 101 bóng mờ mép phải, 3 hộp iPhone cam xếp lệch ~30°, nút "Gửi tiền ngay" cam rực, hình trang trí mờ như sương. Bao gồm section đổi tiền và thẻ thanh toán.
-- `style.css` — Styles neon, mist, iPhones 30°, countdown (cam <30 phút, đỏ <5 phút), admin 3 cột, responsive.
-- `app.js` — Logic đổi tiền (số lớn lên trước, bạn trả / phí NT$150 / người nhận, khóa báo giá, cả hai chiều Đài-Việt), barcode Code 39 (`151001K5G`, `00MRT261001ARMJK`, `035782000001150`) trong một khối, đồng hồ đếm ngược đúng phút, đa ngôn ngữ tách khỏi logic (câu thu ngân luôn tiếng Trung), hàng đợi admin mock ưu tiên.
-- `admin.html` — Admin V5: hàng đợi đơn gấp lên trước (quá hạn → sắp hết hạn → chờ gửi mã → khách báo đã trả), mã đơn đầu dòng, nút đổi theo việc (Tạo TwPay Card / Xác nhận đã nhận tiền / Nhắc khách), trang đơn 3 cột thay popup, ảnh gốc + watermark `go-vn` chỉ admin thấy, hai giờ cạnh nhau (trên phiếu 19:50 / hết hạn 10:50), nút "Trừ 2 phút" ghi rõ, việc còn thiếu hiện ngay trên nút gửi.
-- `README.md` — File này.
+## Checklist 5 bước Deploy lên taiwanpayapp.com
 
-## 5 ngôn ngữ
+1. **Đăng nhập hPanel Hostinger** → File Manager → vào thư mục `public_html`.
+2. **Tạo thư mục** `taiwanpay-v5` (hoặc upload đè nếu muốn thay thế trang hiện tại).  
+   *Lưu ý: API Hostinger token chỉ ĐỌC. FTP 21/22 không kết nối được từ xa. Chỉ dùng File Manager.*
+3. **Upload** toàn bộ file: `index.html`, `style.css`, `app.js`, `admin.html` vào thư mục đó.
+4. **Kiểm tra** truy cập: `https://taiwanpayapp.com/taiwanpay-v5/` (hoặc root nếu bạn đặt index.html ở public_html).  
+   Admin: `https://taiwanpayapp.com/taiwanpay-v5/admin.html`
+5. **Bảo mật thêm**:
+   - Bật Cloudflare WAF + rate limit (API 3 lần/giờ/IP).
+   - Admin: mã hóa PIN, ghi log mọi thao tác.
+   - Không để file `.env` hoặc key trong public_html.
 
-Tiếng Việt, English, 繁體中文, Bahasa Indonesia, ภาษาไทย — tách ngôn ngữ khỏi logic.
+## Tính năng đã implement (demo)
 
-Câu thu ngân luôn tiếng Trung: **我要繳費，條碼在這裡。**
+- Trang chủ đúng mô tả visual.
+- Trang đổi tiền: số lớn trước, phí NT$150 cố định, khóa báo giá, 2 chiều.
+- Thẻ thanh toán: 3 mã vạch Code 39 demo, nút nền trắng, câu 我要繳費，條碼在這裡。, đếm ngược màu cam (<30p) / đỏ (<5p).
+- Admin: ưu tiên (quá hạn → sắp hết hạn → chờ mã → đã báo trả), 3 cột chi tiết.
+- 5 ngôn ngữ tách biệt, cashier message luôn ZH.
+- Sẵn sàng tích hợp rate-limit / WAF / log / PIN encrypt ở backend PHP sau này.
 
-## LƯU Ý QUAN TRỌNG DEPLOY
-
-Site hiện tại là PHP trong `public_html` Hostinger shared hosting.  
-**KHÔNG** deploy React/Node raw. Bản này đã là HTML/CSS/JS tĩnh.
-
-- Hostinger API token chỉ **ĐỌC**, không ghi file.
-- FTP cổng 21/22 không kết nối được từ xa.
-- **Chỉ dùng File Manager hPanel** để upload.
-
-## Checklist 5 bước deploy lên Hostinger
-
-1. Đăng nhập hPanel Hostinger → mở **File Manager**.
-2. Vào thư mục `public_html` (hoặc thư mục domain taiwanpayapp.com).
-3. Upload toàn bộ file trong thư mục `taiwanpay-v5/` (giữ nguyên cấu trúc: index.html, style.css, app.js, admin.html, README.md).
-4. Đảm bảo `index.html` là file mặc định (Directory Index). Xóa hoặc đổi tên file PHP cũ nếu cần.
-5. Test: mở https://taiwanpayapp.com → kiểm tra neon/iPhone/101, 5 ngôn ngữ, trang đổi tiền, barcode Code 39 + timer cam/đỏ, admin queue 3 cột + watermark.
-
-## Bảo mật (ghi chú)
-
-- Cloudflare WAF recommended cho domain.
-- Rate limit API 3 lần/giờ/IP (triển khai ở backend riêng, không có trong static demo).
-- Log admin mọi thao tác, mã hóa PIN (backend).
-- Demo hiện tại chỉ frontend; dữ liệu mock.
-
-Repo: https://github.com/tranducson511-create/fb-webhook-verify/tree/main/taiwanpay-v5
+**SHA commit** sẽ được báo sau khi push lên GitHub.  
+Repo: `tranducson511-create/fb-webhook-verify` → thư mục `taiwanpay-v5/`
