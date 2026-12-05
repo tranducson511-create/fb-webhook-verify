@@ -5,7 +5,7 @@
   const i18n = {
     vi: {
       home: "Trang chủ", exchange: "Đổi tiền", payment: "Thẻ thanh toán", admin: "Admin",
-      welcome: "Chào mừng đến TaiwanPay", desc: "Gửi tiền nhanh chóng giữa Đài Loan và Việt Nam.",
+      welcome: "Gửi tiền nhanh từ Đài Loan về Việt Nam", desc: "An toàn • Tốc độ • Minh bạch",
       cta: "Gửi tiền ngay",
       exchangeTitle: "Đổi tiền", twToVn: "Đài → Việt", vnToTw: "Việt → Đài",
       youPay: "Bạn trả", fee: "Phí NT$150", recipient: "Người nhận",
@@ -18,20 +18,20 @@
     },
     en: {
       home: "Home", exchange: "Exchange", payment: "Payment Card", admin: "Admin",
-      welcome: "Welcome to TaiwanPay", desc: "Fast money transfer between Taiwan and Vietnam.",
+      welcome: "Fast money transfer Taiwan ↔ Vietnam", desc: "Safe • Fast • Transparent",
       cta: "Send money now",
       exchangeTitle: "Exchange", twToVn: "TW → VN", vnToTw: "VN → TW",
       youPay: "You pay", fee: "Fee NT$150", recipient: "Recipient gets",
       lockQuote: "Lock quote", quoteOpen: "Quote open", quoteLocked: "Rate locked",
       paymentTitle: "Payment Card", showStaff: "Show screen to staff",
       adminTitle: "Admin V5 - Urgent Queue", minus2: "Minus 2 min",
-      overdue: "Overdue", expiring: "Expiring soon", waiting: "Waiting code", paid: "Customer reported paid",
-      createCard: "Create TwPay Card", confirmPaid: "Confirm received", remind: "Remind customer",
+      overdue: "Overdue", expiring: "Expiring soon", waiting: "Waiting for code", paid: "Customer reported paid",
+      createCard: "Create TwPay Card", confirmPaid: "Confirm received money", remind: "Remind customer",
       onSlip: "On slip", expires: "Expires", missing: "Remaining tasks"
     },
     zh: {
       home: "首頁", exchange: "換匯", payment: "繳費卡", admin: "管理",
-      welcome: "歡迎來到 TaiwanPay", desc: "台灣與越南之間的快速匯款。",
+      welcome: "台灣與越南之間的快速匯款", desc: "安全 • 快速 • 透明",
       cta: "立即匯款",
       exchangeTitle: "換匯", twToVn: "台 → 越", vnToTw: "越 → 台",
       youPay: "您支付", fee: "手續費 NT$150", recipient: "收款人收到",
@@ -44,7 +44,7 @@
     },
     id: {
       home: "Beranda", exchange: "Tukar", payment: "Kartu Pembayaran", admin: "Admin",
-      welcome: "Selamat datang di TaiwanPay", desc: "Transfer uang cepat antara Taiwan dan Vietnam.",
+      welcome: "Transfer uang cepat Taiwan ↔ Vietnam", desc: "Aman • Cepat • Transparan",
       cta: "Kirim uang sekarang",
       exchangeTitle: "Tukar uang", twToVn: "TW → VN", vnToTw: "VN → TW",
       youPay: "Anda bayar", fee: "Biaya NT$150", recipient: "Penerima",
@@ -57,7 +57,7 @@
     },
     th: {
       home: "หน้าแรก", exchange: "แลกเงิน", payment: "บัตรชำระเงิน", admin: "ผู้ดูแล",
-      welcome: "ยินดีต้อนรับสู่ TaiwanPay", desc: "โอนเงินรวดเร็วระหว่างไต้หวันและเวียดนาม",
+      welcome: "โอนเงินรวดเร็วไต้หวัน ↔ เวียดนาม", desc: "ปลอดภัย • เร็ว • โปร่งใส",
       cta: "ส่งเงินตอนนี้",
       exchangeTitle: "แลกเงิน", twToVn: "ไต้ → เวียด", vnToTw: "เวียด → ไต้",
       youPay: "คุณจ่าย", fee: "ค่าธรรมเนียม NT$150", recipient: "ผู้รับ",
@@ -79,13 +79,12 @@
       if (i18n[lang] && i18n[lang][key]) el.textContent = i18n[lang][key];
     });
     // Force cashier text always Chinese
-    const cashier = document.querySelector('.cashier-text');
-    if (cashier) cashier.textContent = CASHIER_ZH;
+    document.querySelectorAll('.cashier-text').forEach(el => el.textContent = CASHIER_ZH);
     localStorage.setItem('tp_lang', lang);
     document.documentElement.lang = lang === 'zh' ? 'zh-TW' : lang;
   }
 
-  // Mock data — priority order: overdue, expiring, waiting, paid
+  // Mock data — priority: overdue, expiring, waiting, paid
   const mockOrders = [
     { id: 'TP-261014-001', status: 'overdue', slipTime: '19:50', expireTime: '10:50', amount: 15000, missing: 'Thiếu ảnh ARC', priority: 1, action: 'createCard' },
     { id: 'TP-261014-002', status: 'expiring', slipTime: '20:10', expireTime: '11:05', amount: 8000, missing: '', priority: 2, action: 'confirmPaid' },
@@ -112,9 +111,9 @@
       if (recipientEl) recipientEl.textContent = recipient.toLocaleString() + ' ₫';
     } else {
       youPay = amount;
-      recipient = Math.floor(amount / RATE) - FEE;
+      recipient = Math.max(0, Math.floor(amount / RATE) - FEE);
       youPayEl.textContent = youPay.toLocaleString() + ' ₫';
-      if (recipientEl) recipientEl.textContent = Math.max(0, recipient).toLocaleString() + ' NT$';
+      if (recipientEl) recipientEl.textContent = recipient.toLocaleString() + ' NT$';
     }
     const statusEl = document.getElementById('quote-status');
     if (statusEl) statusEl.textContent = locked ? i18n[currentLang].quoteLocked : i18n[currentLang].quoteOpen;
@@ -123,14 +122,15 @@
   function initTimer() {
     const timerEl = document.getElementById('timer');
     if (!timerEl) return;
-    let seconds = 28 * 60 + 45; // demo under 30 min → orange
+    let seconds = 28 * 60 + 45; // demo: under 30 min → orange
     const tick = () => {
       if (seconds < 0) seconds = 0;
       const m = Math.floor(seconds / 60);
       const s = seconds % 60;
       timerEl.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-      timerEl.classList.toggle('red', seconds < 5 * 60);
-      timerEl.style.color = seconds < 5 * 60 ? '#ff2222' : (seconds < 30 * 60 ? '#ff6b00' : '#fff');
+      const isRed = seconds < 5 * 60;
+      timerEl.classList.toggle('red', isRed);
+      timerEl.style.color = isRed ? '#ff2222' : '#ff6b00';
       seconds--;
     };
     tick();
@@ -147,12 +147,15 @@
       div.className = `queue-item ${o.status}`;
       const statusText = i18n[currentLang][o.status] || o.status;
       const actionText = i18n[currentLang][o.action] || o.action;
-      div.innerHTML = `<strong>${o.id}</strong> <span>${statusText}</span> <button class="action-mini">${actionText}</button>`;
-      div.onclick = () => {
+      div.innerHTML = `<strong>${o.id}</strong> <span>${statusText} · NT$${o.amount.toLocaleString()}</span> <button class="action-mini" type="button">${actionText}</button>`;
+      div.onclick = (e) => {
+        if (e.target.tagName === 'BUTTON') return;
         detail.style.display = 'grid';
         document.getElementById('slip-time').textContent = o.slipTime;
         document.getElementById('expire-time').textContent = o.expireTime;
-        document.getElementById('action-btn').textContent = actionText;
+        const actionBtn = document.getElementById('action-btn');
+        actionBtn.textContent = actionText;
+        actionBtn.dataset.missing = o.missing || '';
         document.getElementById('missing-tasks').textContent = o.missing ? `${i18n[currentLang].missing}: ${o.missing}` : '';
         document.querySelectorAll('.queue-item').forEach(el => el.style.outline = '');
         div.style.outline = '2px solid #ff6b00';
@@ -161,14 +164,15 @@
     });
 
     document.getElementById('minus-2')?.addEventListener('click', () => {
-      alert('Demo: Đã trừ 2 phút trên phiếu (ghi log admin).');
+      alert('Demo: Đã trừ 2 phút trên phiếu. (Đã ghi log admin)');
     });
+
     document.getElementById('action-btn')?.addEventListener('click', () => {
-      const missing = document.getElementById('missing-tasks').textContent;
+      const missing = document.getElementById('action-btn').dataset.missing;
       if (missing) {
-        alert('Còn thiếu việc: ' + missing + '\nKhông thể gửi cho đến khi hoàn tất.');
+        alert('Còn thiếu việc: ' + missing + '\nKhông thể hoàn tất cho đến khi xử lý xong.');
       } else {
-        alert('Demo: Đã xử lý đơn. (Log admin ghi nhận)');
+        alert('Demo: Đã xử lý đơn thành công. (Log admin đã ghi)');
       }
     });
   }
