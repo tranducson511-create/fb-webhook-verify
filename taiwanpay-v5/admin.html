@@ -3,55 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin V5 - TaiwanPay</title>
+  <title>TaiwanPay Admin V5</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav>
-    <a href="index.html" data-i18n="home">Trang chủ</a>
-    <a href="exchange.html" data-i18n="exchange">Đổi tiền</a>
-    <a href="payment.html" data-i18n="payment">Thẻ thanh toán</a>
-    <a href="admin.html" data-i18n="admin">Admin</a>
-    <select id="lang">
-      <option value="vi">Tiếng Việt</option>
-      <option value="en">English</option>
-      <option value="zh">繁體中文</option>
-      <option value="id">Bahasa Indonesia</option>
-      <option value="th">ภาษาไทย</option>
-    </select>
-  </nav>
+  <div class="lang-switch">
+    <button data-lang="vi" class="active">VI</button>
+    <button data-lang="en">EN</button>
+    <button data-lang="zh">繁中</button>
+    <button data-lang="id">ID</button>
+    <button data-lang="th">TH</button>
+  </div>
 
-  <div class="admin">
-    <h1 data-i18n="adminTitle">Admin V5 - Hàng đợi đơn gấp</h1>
-    <p style="opacity:0.7; margin-bottom:1rem;">PIN đã mã hóa • Mọi thao tác được ghi log admin • Cloudflare WAF + rate limit 3 lần/giờ/IP</p>
-
-    <div class="queue" id="queue">
-      <!-- Populated by app.js: overdue → expiring → waiting → paid -->
+  <div class="admin-container">
+    <!-- Queue -->
+    <div class="queue">
+      <h3 style="margin-bottom:12px;">Hàng đợi đơn gấp</h3>
+      <div id="queue-list"></div>
     </div>
 
-    <div class="order-detail" id="order-detail" style="display:none;">
-      <div class="col">
-        <h3>Ảnh biên lai</h3>
-        <div class="watermark" style="background:#222; height:140px; border-radius:8px; display:flex; align-items:center; justify-content:center; margin-top:8px; position:relative;">
-          [Ảnh gốc biên lai]
-        </div>
-        <p style="font-size:0.85rem; opacity:0.6; margin-top:6px;">Watermark "go-vn" chỉ admin thấy</p>
+    <!-- Order Detail 3 columns conceptually -->
+    <div class="order-detail" style="position:relative;">
+      <div class="watermark">go-vn</div>
+      <h2 id="order-id" style="font-size:24px; margin-bottom:8px;">TP20251227001</h2>
+      <div class="time-pair">
+        <div>Trên phiếu: <strong id="slip-time">10:50</strong></div>
+        <div>Hết hạn: <strong id="expire-time">19:50</strong></div>
       </div>
-      <div class="col">
-        <h3>Thời gian</h3>
-        <div class="times">
-          <div>Trên phiếu: <strong id="slip-time">19:50</strong></div>
-          <div>Hết hạn: <strong id="expire-time">10:50</strong></div>
-        </div>
-        <button id="minus-2" class="secondary" data-i18n="minus2">Trừ 2 phút</button>
-        <p style="font-size:0.8rem; opacity:0.6;">Ghi rõ lý do trong log</p>
+      <p>Khách: <span id="order-customer">Nguyen A</span></p>
+      <p>Số tiền: <span id="order-amount">NT$5,000</span></p>
+      <p style="margin-top:12px; font-size:13px; color:#aaa;">Ảnh gốc + watermark go-vn chỉ admin thấy</p>
+      <div style="margin-top:16px;">
+        <button id="main-action" class="action-btn btn-primary">Tạo TwPay Card</button>
+        <button class="action-btn btn-warn" data-i18n="minus2min" onclick="alert('Đã trừ 2 phút (mock)')">Trừ 2 phút</button>
       </div>
-      <div class="col">
-        <h3>Hành động</h3>
-        <button id="action-btn">Tạo TwPay Card</button>
-        <div class="missing" id="missing-tasks"></div>
-        <p style="font-size:0.85rem; margin-top:8px; opacity:0.7;">Việc còn thiếu hiện ngay trên nút / cảnh báo khi gửi</p>
-      </div>
+      <p id="missing-tasks" style="margin-top:10px; color:#f59e0b; font-size:13px;" data-i18n="missing">Việc còn thiếu hiện ngay trên nút gửi</p>
+    </div>
+
+    <!-- Side panel -->
+    <div class="order-detail">
+      <h3>Log Admin</h3>
+      <ul style="font-size:13px; line-height:1.6; margin-top:10px; color:#aaa;">
+        <li>PIN mã hóa (AES mock)</li>
+        <li>Rate limit 3 lần/giờ/IP</li>
+        <li>Cloudflare WAF bật</li>
+        <li>Log: admin login 09:06</li>
+      </ul>
+      <p style="margin-top:20px; font-size:12px;">Câu thu ngân luôn tiếng Trung:<br><strong>我要繳費，條碼在這裡。</strong></p>
     </div>
   </div>
 

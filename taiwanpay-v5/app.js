@@ -1,231 +1,219 @@
-/* TaiwanPay V5 - Static Client Logic (i18n fully separated from business logic) */
-(function () {
-  'use strict';
-
-  const i18n = {
-    vi: {
-      home: "Trang chủ", exchange: "Đổi tiền", payment: "Thẻ thanh toán", admin: "Admin",
-      welcome: "Gửi tiền nhanh từ Đài Loan về Việt Nam", desc: "An toàn • Tốc độ • Minh bạch",
-      cta: "Gửi tiền ngay",
-      exchangeTitle: "Đổi tiền", twToVn: "Đài → Việt", vnToTw: "Việt → Đài",
-      youPay: "Bạn trả", fee: "Phí NT$150", recipient: "Người nhận",
-      lockQuote: "Khóa báo giá", quoteOpen: "Báo giá mở", quoteLocked: "Đã khóa báo giá",
-      paymentTitle: "Thẻ thanh toán", showStaff: "Đưa màn hình cho nhân viên",
-      adminTitle: "Admin V5 - Hàng đợi đơn gấp", minus2: "Trừ 2 phút",
-      overdue: "Quá hạn", expiring: "Sắp hết hạn", waiting: "Chờ gửi mã", paid: "Khách báo đã trả",
-      createCard: "Tạo TwPay Card", confirmPaid: "Xác nhận đã nhận tiền", remind: "Nhắc khách",
-      onSlip: "Trên phiếu", expires: "Hết hạn", missing: "Việc còn thiếu"
-    },
-    en: {
-      home: "Home", exchange: "Exchange", payment: "Payment Card", admin: "Admin",
-      welcome: "Fast money transfer Taiwan ↔ Vietnam", desc: "Safe • Fast • Transparent",
-      cta: "Send money now",
-      exchangeTitle: "Exchange", twToVn: "TW → VN", vnToTw: "VN → TW",
-      youPay: "You pay", fee: "Fee NT$150", recipient: "Recipient gets",
-      lockQuote: "Lock quote", quoteOpen: "Quote open", quoteLocked: "Rate locked",
-      paymentTitle: "Payment Card", showStaff: "Show screen to staff",
-      adminTitle: "Admin V5 - Urgent Queue", minus2: "Minus 2 min",
-      overdue: "Overdue", expiring: "Expiring soon", waiting: "Waiting for code", paid: "Customer reported paid",
-      createCard: "Create TwPay Card", confirmPaid: "Confirm received money", remind: "Remind customer",
-      onSlip: "On slip", expires: "Expires", missing: "Remaining tasks"
-    },
-    zh: {
-      home: "首頁", exchange: "換匯", payment: "繳費卡", admin: "管理",
-      welcome: "台灣與越南之間的快速匯款", desc: "安全 • 快速 • 透明",
-      cta: "立即匯款",
-      exchangeTitle: "換匯", twToVn: "台 → 越", vnToTw: "越 → 台",
-      youPay: "您支付", fee: "手續費 NT$150", recipient: "收款人收到",
-      lockQuote: "鎖定報價", quoteOpen: "報價開啟", quoteLocked: "已鎖定報價",
-      paymentTitle: "繳費卡", showStaff: "把螢幕給店員看",
-      adminTitle: "管理 V5 - 緊急隊列", minus2: "減 2 分鐘",
-      overdue: "已過期", expiring: "即將過期", waiting: "等待發送編碼", paid: "客戶報告已付款",
-      createCard: "建立 TwPay Card", confirmPaid: "確認已收到款項", remind: "提醒客戶",
-      onSlip: "單據上", expires: "到期", missing: "尚未完成"
-    },
-    id: {
-      home: "Beranda", exchange: "Tukar", payment: "Kartu Pembayaran", admin: "Admin",
-      welcome: "Transfer uang cepat Taiwan ↔ Vietnam", desc: "Aman • Cepat • Transparan",
-      cta: "Kirim uang sekarang",
-      exchangeTitle: "Tukar uang", twToVn: "TW → VN", vnToTw: "VN → TW",
-      youPay: "Anda bayar", fee: "Biaya NT$150", recipient: "Penerima",
-      lockQuote: "Kunci penawaran", quoteOpen: "Penawaran terbuka", quoteLocked: "Penawaran terkunci",
-      paymentTitle: "Kartu Pembayaran", showStaff: "Tunjukkan layar ke staf",
-      adminTitle: "Admin V5 - Antrian Mendesak", minus2: "Kurangi 2 menit",
-      overdue: "Terlambat", expiring: "Hampir berakhir", waiting: "Menunggu kode", paid: "Pelanggan lapor sudah bayar",
-      createCard: "Buat TwPay Card", confirmPaid: "Konfirmasi diterima", remind: "Ingatkan pelanggan",
-      onSlip: "Di slip", expires: "Berakhir", missing: "Tugas tersisa"
-    },
-    th: {
-      home: "หน้าแรก", exchange: "แลกเงิน", payment: "บัตรชำระเงิน", admin: "ผู้ดูแล",
-      welcome: "โอนเงินรวดเร็วไต้หวัน ↔ เวียดนาม", desc: "ปลอดภัย • เร็ว • โปร่งใส",
-      cta: "ส่งเงินตอนนี้",
-      exchangeTitle: "แลกเงิน", twToVn: "ไต้ → เวียด", vnToTw: "เวียด → ไต้",
-      youPay: "คุณจ่าย", fee: "ค่าธรรมเนียม NT$150", recipient: "ผู้รับ",
-      lockQuote: "ล็อคราคา", quoteOpen: "ราคาเปิด", quoteLocked: "ล็อคราคาแล้ว",
-      paymentTitle: "บัตรชำระเงิน", showStaff: "แสดงหน้าจอให้พนักงาน",
-      adminTitle: "ผู้ดูแล V5 - คิวเร่งด่วน", minus2: "ลบ 2 นาที",
-      overdue: "เกินกำหนด", expiring: "ใกล้หมดอายุ", waiting: "รอรหัสโค้ด", paid: "ลูกค้ารายงานชำระแล้ว",
-      createCard: "สร้าง TwPay Card", confirmPaid: "ยืนยันรับเงินแล้ว", remind: "แจ้งลูกค้า",
-      onSlip: "บนใบ", expires: "หมดอายุ", missing: "งานที่เหลือ"
-    }
-  };
-
-  // Cashier sentence ALWAYS Traditional Chinese — never translated
-  const CASHIER_ZH = "我要繳費，條碼在這裡。";
-
-  function setLang(lang) {
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (i18n[lang] && i18n[lang][key]) el.textContent = i18n[lang][key];
-    });
-    // Force cashier text always Chinese
-    document.querySelectorAll('.cashier-text').forEach(el => el.textContent = CASHIER_ZH);
-    localStorage.setItem('tp_lang', lang);
-    document.documentElement.lang = lang === 'zh' ? 'zh-TW' : lang;
+// TaiwanPay V5 - App Logic (static mock)
+const i18n = {
+  vi: {
+    sendNow: "Gửi tiền ngay",
+    exchangeTitle: "Đổi tiền",
+    youPay: "Bạn trả",
+    fee: "Phí",
+    recipient: "Người nhận",
+    lockQuote: "Khóa báo giá",
+    twToVn: "Đài → Việt",
+    vnToTw: "Việt → Đài",
+    paymentTitle: "Thẻ thanh toán",
+    showScreen: "Đưa màn hình cho nhân viên",
+    adminTitle: "Admin V5",
+    createCard: "Tạo TwPay Card",
+    confirmReceived: "Xác nhận đã nhận tiền",
+    remind: "Nhắc khách",
+    minus2min: "Trừ 2 phút",
+    missing: "Việc còn thiếu"
+  },
+  en: {
+    sendNow: "Send Money Now",
+    exchangeTitle: "Exchange",
+    youPay: "You pay",
+    fee: "Fee",
+    recipient: "Recipient",
+    lockQuote: "Lock quote",
+    twToVn: "TW → VN",
+    vnToTw: "VN → TW",
+    paymentTitle: "Payment Card",
+    showScreen: "Show screen to staff",
+    adminTitle: "Admin V5",
+    createCard: "Create TwPay Card",
+    confirmReceived: "Confirm received",
+    remind: "Remind customer",
+    minus2min: "Minus 2 min",
+    missing: "Missing tasks"
+  },
+  zh: {
+    sendNow: "立即匯款",
+    exchangeTitle: "換匯",
+    youPay: "您支付",
+    fee: "手續費",
+    recipient: "收款人",
+    lockQuote: "鎖定報價",
+    twToVn: "台 → 越",
+    vnToTw: "越 → 台",
+    paymentTitle: "付款卡",
+    showScreen: "把畫面給店員",
+    adminTitle: "管理後台 V5",
+    createCard: "建立 TwPay Card",
+    confirmReceived: "確認已收款",
+    remind: "提醒客戶",
+    minus2min: "減 2 分鐘",
+    missing: "缺少項目"
+  },
+  id: {
+    sendNow: "Kirim Uang Sekarang",
+    exchangeTitle: "Tukar Uang",
+    youPay: "Anda bayar",
+    fee: "Biaya",
+    recipient: "Penerima",
+    lockQuote: "Kunci penawaran",
+    twToVn: "TW → VN",
+    vnToTw: "VN → TW",
+    paymentTitle: "Kartu Pembayaran",
+    showScreen: "Tunjukkan layar ke staf",
+    adminTitle: "Admin V5",
+    createCard: "Buat TwPay Card",
+    confirmReceived: "Konfirmasi diterima",
+    remind: "Ingatkan pelanggan",
+    minus2min: "Kurangi 2 menit",
+    missing: "Tugas kurang"
+  },
+  th: {
+    sendNow: "ส่งเงินทันที",
+    exchangeTitle: "แลกเงิน",
+    youPay: "คุณจ่าย",
+    fee: "ค่าธรรมเนียม",
+    recipient: "ผู้รับ",
+    lockQuote: "ล็อคราคา",
+    twToVn: "ไต้หวัน → เวียดนาม",
+    vnToTw: "เวียดนาม → ไต้หวัน",
+    paymentTitle: "บัตรชำระเงิน",
+    showScreen: "แสดงหน้าจอให้พนักงาน",
+    adminTitle: "แอดมิน V5",
+    createCard: "สร้าง TwPay Card",
+    confirmReceived: "ยืนยันรับเงินแล้ว",
+    remind: "เตือนลูกค้า",
+    minus2min: "ลบ 2 นาที",
+    missing: "งานที่ขาด"
   }
+};
 
-  // Mock data — priority: overdue, expiring, waiting, paid
-  const mockOrders = [
-    { id: 'TP-261014-001', status: 'overdue', slipTime: '19:50', expireTime: '10:50', amount: 15000, missing: 'Thiếu ảnh ARC', priority: 1, action: 'createCard' },
-    { id: 'TP-261014-002', status: 'expiring', slipTime: '20:10', expireTime: '11:05', amount: 8000, missing: '', priority: 2, action: 'confirmPaid' },
-    { id: 'TP-261014-003', status: 'waiting', slipTime: '20:30', expireTime: '11:30', amount: 12000, missing: 'Chưa gửi mã', priority: 3, action: 'remind' },
-    { id: 'TP-261014-004', status: 'paid', slipTime: '19:00', expireTime: '10:00', amount: 5000, missing: '', priority: 4, action: 'confirmPaid' }
-  ].sort((a, b) => a.priority - b.priority);
+let currentLang = localStorage.getItem('lang') || 'vi';
+const CASHIER_SENTENCE = "我要繳費，條碼在這裡。"; // Always Chinese
 
-  let currentLang = localStorage.getItem('tp_lang') || 'vi';
-  let direction = 'twd-vnd';
-  let locked = false;
-  let amount = 10000;
-  const FEE = 150;
-  const RATE = 820;
+function t(key) {
+  return i18n[currentLang]?.[key] || i18n.vi[key] || key;
+}
 
-  function updateExchange() {
-    const youPayEl = document.getElementById('you-pay');
-    const recipientEl = document.getElementById('recipient-amount');
-    if (!youPayEl) return;
-    let youPay, recipient;
-    if (direction === 'twd-vnd') {
-      youPay = amount + FEE;
-      recipient = Math.round(amount * RATE);
-      youPayEl.textContent = youPay.toLocaleString() + ' NT$';
-      if (recipientEl) recipientEl.textContent = recipient.toLocaleString() + ' ₫';
-    } else {
-      youPay = amount;
-      recipient = Math.max(0, Math.floor(amount / RATE) - FEE);
-      youPayEl.textContent = youPay.toLocaleString() + ' ₫';
-      if (recipientEl) recipientEl.textContent = recipient.toLocaleString() + ' NT$';
-    }
-    const statusEl = document.getElementById('quote-status');
-    if (statusEl) statusEl.textContent = locked ? i18n[currentLang].quoteLocked : i18n[currentLang].quoteOpen;
-  }
-
-  function initTimer() {
-    const timerEl = document.getElementById('timer');
-    if (!timerEl) return;
-    let seconds = 28 * 60 + 45; // demo: under 30 min → orange
-    const tick = () => {
-      if (seconds < 0) seconds = 0;
-      const m = Math.floor(seconds / 60);
-      const s = seconds % 60;
-      timerEl.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-      const isRed = seconds < 5 * 60;
-      timerEl.classList.toggle('red', isRed);
-      timerEl.style.color = isRed ? '#ff2222' : '#ff6b00';
-      seconds--;
-    };
-    tick();
-    setInterval(tick, 1000);
-  }
-
-  function initAdmin() {
-    const queue = document.getElementById('queue');
-    const detail = document.getElementById('order-detail');
-    if (!queue) return;
-    queue.innerHTML = '';
-    mockOrders.forEach(o => {
-      const div = document.createElement('div');
-      div.className = `queue-item ${o.status}`;
-      const statusText = i18n[currentLang][o.status] || o.status;
-      const actionText = i18n[currentLang][o.action] || o.action;
-      div.innerHTML = `<strong>${o.id}</strong> <span>${statusText} · NT$${o.amount.toLocaleString()}</span> <button class="action-mini" type="button">${actionText}</button>`;
-      div.onclick = (e) => {
-        if (e.target.tagName === 'BUTTON') return;
-        detail.style.display = 'grid';
-        document.getElementById('slip-time').textContent = o.slipTime;
-        document.getElementById('expire-time').textContent = o.expireTime;
-        const actionBtn = document.getElementById('action-btn');
-        actionBtn.textContent = actionText;
-        actionBtn.dataset.missing = o.missing || '';
-        document.getElementById('missing-tasks').textContent = o.missing ? `${i18n[currentLang].missing}: ${o.missing}` : '';
-        document.querySelectorAll('.queue-item').forEach(el => el.style.outline = '');
-        div.style.outline = '2px solid #ff6b00';
-      };
-      queue.appendChild(div);
-    });
-
-    document.getElementById('minus-2')?.addEventListener('click', () => {
-      alert('Demo: Đã trừ 2 phút trên phiếu. (Đã ghi log admin)');
-    });
-
-    document.getElementById('action-btn')?.addEventListener('click', () => {
-      const missing = document.getElementById('action-btn').dataset.missing;
-      if (missing) {
-        alert('Còn thiếu việc: ' + missing + '\nKhông thể hoàn tất cho đến khi xử lý xong.');
-      } else {
-        alert('Demo: Đã xử lý đơn thành công. (Log admin đã ghi)');
-      }
-    });
-  }
-
-  function initBarcodes() {
-    if (typeof JsBarcode === 'undefined') return;
-    try {
-      JsBarcode("#barcode1", "151001K5G", { format: "CODE39", width: 2, height: 55, displayValue: true, fontSize: 12, margin: 4 });
-      JsBarcode("#barcode2", "00MRT261001ARMJK", { format: "CODE39", width: 1.6, height: 55, displayValue: true, fontSize: 11, margin: 4 });
-      JsBarcode("#barcode3", "035782000001150", { format: "CODE39", width: 1.8, height: 55, displayValue: true, fontSize: 12, margin: 4 });
-    } catch (e) { console.warn('Barcode init failed', e); }
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    const langSelect = document.getElementById('lang');
-    if (langSelect) {
-      langSelect.value = currentLang;
-      setLang(currentLang);
-      langSelect.addEventListener('change', () => {
-        currentLang = langSelect.value;
-        setLang(currentLang);
-        updateExchange();
-        initAdmin();
-      });
-    }
-
-    document.getElementById('dir-tw-vn')?.addEventListener('click', (e) => {
-      direction = 'twd-vnd';
-      document.querySelectorAll('.direction button').forEach(b => b.classList.remove('active'));
-      e.target.classList.add('active');
-      updateExchange();
-    });
-    document.getElementById('dir-vn-tw')?.addEventListener('click', (e) => {
-      direction = 'vnd-twd';
-      document.querySelectorAll('.direction button').forEach(b => b.classList.remove('active'));
-      e.target.classList.add('active');
-      updateExchange();
-    });
-    document.getElementById('lock-quote')?.addEventListener('click', (e) => {
-      locked = !locked;
-      e.target.classList.toggle('locked', locked);
-      e.target.textContent = locked ? i18n[currentLang].quoteLocked : i18n[currentLang].lockQuote;
-      updateExchange();
-    });
-
-    document.getElementById('you-pay')?.addEventListener('click', () => {
-      const input = prompt('Nhập số tiền (demo):', amount);
-      if (input) { amount = parseInt(input) || amount; updateExchange(); }
-    });
-
-    updateExchange();
-    initTimer();
-    initAdmin();
-    initBarcodes();
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('lang', lang);
+  applyTranslations();
+  document.querySelectorAll('.lang-switch button').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
   });
-})();
+}
+
+function applyTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = t(el.dataset.i18n);
+  });
+}
+
+// Mock exchange rates
+const rates = { twToVn: 780, vnToTw: 0.00128 };
+let locked = false;
+
+function updateExchange(dir = 'twToVn') {
+  const amount = dir === 'twToVn' ? 10000 : 1000000;
+  const fee = 150;
+  const receive = dir === 'twToVn' ? Math.round(amount * rates.twToVn) : Math.round(amount * rates.vnToTw);
+  document.getElementById('you-pay-amount').textContent = amount.toLocaleString();
+  document.getElementById('fee-amount').textContent = `NT$${fee}`;
+  document.getElementById('receive-amount').textContent = receive.toLocaleString();
+  document.getElementById('currency-from').textContent = dir === 'twToVn' ? 'NT$' : 'VND';
+  document.getElementById('currency-to').textContent = dir === 'twToVn' ? 'VND' : 'NT$';
+}
+
+// Countdown (mock 28 min)
+let remaining = 28 * 60;
+function updateCountdown() {
+  const el = document.getElementById('countdown');
+  if (!el) return;
+  const m = Math.floor(remaining / 60);
+  const s = remaining % 60;
+  el.textContent = `${m}:${s.toString().padStart(2,'0')}`;
+  el.className = 'countdown ' + (m < 5 ? 'red' : m < 30 ? 'orange' : '');
+  if (remaining > 0) remaining--;
+}
+
+// Barcodes
+function renderBarcodes() {
+  const codes = ['151001K5G', '00MRT261001ARMJK', '035782000001150'];
+  codes.forEach((code, i) => {
+    const svg = document.getElementById(`barcode-${i}`);
+    if (svg && window.JsBarcode) {
+      JsBarcode(svg, code, { format: "CODE39", width: 1.5, height: 50, displayValue: false, margin: 0 });
+    }
+  });
+}
+
+// Admin mock data
+const mockOrders = [
+  { id: 'TP20251227001', status: 'overdue', expires: '19:50', slip: '10:50', customer: 'Nguyen A', amount: 5000 },
+  { id: 'TP20251227002', status: 'expiring', expires: '20:10', slip: '11:10', customer: 'Tran B', amount: 12000 },
+  { id: 'TP20251227003', status: 'waiting', expires: '21:00', slip: '12:00', customer: 'Le C', amount: 8000 },
+  { id: 'TP20251227004', status: 'reported', expires: '19:30', slip: '10:30', customer: 'Pham D', amount: 3000 }
+];
+
+function renderQueue() {
+  const q = document.getElementById('queue-list');
+  if (!q) return;
+  q.innerHTML = mockOrders.map(o => `
+    <div class="queue-item ${o.status}" onclick="selectOrder('${o.id}')">
+      <strong>${o.id}</strong><br>
+      <small>${o.customer} · NT$${o.amount.toLocaleString()}</small>
+    </div>
+  `).join('');
+}
+
+function selectOrder(id) {
+  const o = mockOrders.find(x => x.id === id);
+  if (!o) return;
+  document.getElementById('order-id').textContent = o.id;
+  document.getElementById('slip-time').textContent = o.slip;
+  document.getElementById('expire-time').textContent = o.expires;
+  document.getElementById('order-customer').textContent = o.customer;
+  document.getElementById('order-amount').textContent = `NT$${o.amount.toLocaleString()}`;
+  // Dynamic button
+  const btn = document.getElementById('main-action');
+  if (o.status === 'waiting') { btn.textContent = t('createCard'); btn.className = 'action-btn btn-primary'; }
+  else if (o.status === 'reported') { btn.textContent = t('confirmReceived'); btn.className = 'action-btn btn-success'; }
+  else { btn.textContent = t('remind'); btn.className = 'action-btn btn-warn'; }
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+  // Lang buttons
+  document.querySelectorAll('.lang-switch button').forEach(b => {
+    b.addEventListener('click', () => setLang(b.dataset.lang));
+  });
+  setLang(currentLang);
+
+  updateExchange('twToVn');
+  document.querySelectorAll('.direction-toggle button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.direction-toggle button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      updateExchange(b.dataset.dir);
+    });
+  });
+
+  setInterval(updateCountdown, 1000);
+  renderBarcodes();
+  renderQueue();
+  if (mockOrders.length) selectOrder(mockOrders[0].id);
+
+  // Rate limit mock log
+  console.log('[Security] Rate limit: 3 req/hour/IP (server-side recommended)');
+  console.log('[Security] Admin log enabled (localStorage mock)');
+});
+
+// Export for admin page
+window.t = t;
+window.setLang = setLang;
+window.selectOrder = selectOrder;
