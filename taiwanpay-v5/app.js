@@ -1,219 +1,235 @@
-// TaiwanPay V5 - App Logic (static mock)
+// TaiwanPay V5 - app.js
+// Language separated from logic
+
 const i18n = {
   vi: {
     sendNow: "Gửi tiền ngay",
+    subtitle: "Chuyển tiền nhanh từ Đài Loan về Việt Nam. Phí cố định NT$150.",
     exchangeTitle: "Đổi tiền",
     youPay: "Bạn trả",
-    fee: "Phí",
-    recipient: "Người nhận",
-    lockQuote: "Khóa báo giá",
-    twToVn: "Đài → Việt",
-    vnToTw: "Việt → Đài",
-    paymentTitle: "Thẻ thanh toán",
-    showScreen: "Đưa màn hình cho nhân viên",
-    adminTitle: "Admin V5",
-    createCard: "Tạo TwPay Card",
-    confirmReceived: "Xác nhận đã nhận tiền",
-    remind: "Nhắc khách",
-    minus2min: "Trừ 2 phút",
-    missing: "Việc còn thiếu"
+    fee: "Phí dịch vụ",
+    receive: "Người nhận sẽ nhận",
+    rate: "Tỷ giá khóa",
+    amountLabel: "Số tiền gửi (TWD)",
+    dirTW: "Đài → Việt",
+    dirVN: "Việt → Đài",
+    lock: "Khóa báo giá & Tiếp tục",
+    payTitle: "Đưa màn hình cho nhân viên",
+    countdownLabel: "Thời gian còn lại",
+    showBtn: "Đưa màn hình cho nhân viên"
   },
   en: {
     sendNow: "Send Money Now",
+    subtitle: "Fast transfer from Taiwan to Vietnam. Fixed fee NT$150.",
     exchangeTitle: "Exchange",
     youPay: "You pay",
-    fee: "Fee",
-    recipient: "Recipient",
-    lockQuote: "Lock quote",
-    twToVn: "TW → VN",
-    vnToTw: "VN → TW",
-    paymentTitle: "Payment Card",
-    showScreen: "Show screen to staff",
-    adminTitle: "Admin V5",
-    createCard: "Create TwPay Card",
-    confirmReceived: "Confirm received",
-    remind: "Remind customer",
-    minus2min: "Minus 2 min",
-    missing: "Missing tasks"
+    fee: "Service fee",
+    receive: "Recipient receives",
+    rate: "Locked rate",
+    amountLabel: "Amount to send (TWD)",
+    dirTW: "TW → VN",
+    dirVN: "VN → TW",
+    lock: "Lock quote & Continue",
+    payTitle: "Show screen to staff",
+    countdownLabel: "Time remaining",
+    showBtn: "Show screen to staff"
   },
-  zh: {
+  "zh-TW": {
     sendNow: "立即匯款",
+    subtitle: "快速從台灣匯款至越南。固定手續費 NT$150。",
     exchangeTitle: "換匯",
     youPay: "您支付",
-    fee: "手續費",
-    recipient: "收款人",
-    lockQuote: "鎖定報價",
-    twToVn: "台 → 越",
-    vnToTw: "越 → 台",
-    paymentTitle: "付款卡",
-    showScreen: "把畫面給店員",
-    adminTitle: "管理後台 V5",
-    createCard: "建立 TwPay Card",
-    confirmReceived: "確認已收款",
-    remind: "提醒客戶",
-    minus2min: "減 2 分鐘",
-    missing: "缺少項目"
+    fee: "服務費",
+    receive: "收款人收到",
+    rate: "鎖定匯率",
+    amountLabel: "匯出金額 (TWD)",
+    dirTW: "台 → 越",
+    dirVN: "越 → 台",
+    lock: "鎖定報價並繼續",
+    payTitle: "把螢幕給店員看",
+    countdownLabel: "剩餘時間",
+    showBtn: "把螢幕給店員看"
   },
   id: {
     sendNow: "Kirim Uang Sekarang",
+    subtitle: "Transfer cepat dari Taiwan ke Vietnam. Biaya tetap NT$150.",
     exchangeTitle: "Tukar Uang",
     youPay: "Anda bayar",
-    fee: "Biaya",
-    recipient: "Penerima",
-    lockQuote: "Kunci penawaran",
-    twToVn: "TW → VN",
-    vnToTw: "VN → TW",
-    paymentTitle: "Kartu Pembayaran",
-    showScreen: "Tunjukkan layar ke staf",
-    adminTitle: "Admin V5",
-    createCard: "Buat TwPay Card",
-    confirmReceived: "Konfirmasi diterima",
-    remind: "Ingatkan pelanggan",
-    minus2min: "Kurangi 2 menit",
-    missing: "Tugas kurang"
+    fee: "Biaya layanan",
+    receive: "Penerima terima",
+    rate: "Kurs terkunci",
+    amountLabel: "Jumlah kirim (TWD)",
+    dirTW: "TW → VN",
+    dirVN: "VN → TW",
+    lock: "Kunci penawaran & Lanjut",
+    payTitle: "Tunjukkan layar ke petugas",
+    countdownLabel: "Waktu tersisa",
+    showBtn: "Tunjukkan layar ke petugas"
   },
   th: {
-    sendNow: "ส่งเงินทันที",
+    sendNow: "ส่งเงินเลย",
+    subtitle: "โอนเงินเร็วจากไต้หวันไปเวียดนาม ค่าธรรมเนียมคงที่ NT$150",
     exchangeTitle: "แลกเงิน",
     youPay: "คุณจ่าย",
-    fee: "ค่าธรรมเนียม",
-    recipient: "ผู้รับ",
-    lockQuote: "ล็อคราคา",
-    twToVn: "ไต้หวัน → เวียดนาม",
-    vnToTw: "เวียดนาม → ไต้หวัน",
-    paymentTitle: "บัตรชำระเงิน",
-    showScreen: "แสดงหน้าจอให้พนักงาน",
-    adminTitle: "แอดมิน V5",
-    createCard: "สร้าง TwPay Card",
-    confirmReceived: "ยืนยันรับเงินแล้ว",
-    remind: "เตือนลูกค้า",
-    minus2min: "ลบ 2 นาที",
-    missing: "งานที่ขาด"
+    fee: "ค่าบริการ",
+    receive: "ผู้รับได้รับ",
+    rate: "อัตราล็อก",
+    amountLabel: "จำนวนส่ง (TWD)",
+    dirTW: "ไต้หวัน → เวียดนาม",
+    dirVN: "เวียดนาม → ไต้หวัน",
+    lock: "ล็อกราคาและดำเนินการ",
+    payTitle: "แสดงหน้าจอให้พนักงาน",
+    countdownLabel: "เวลาที่เหลือ",
+    showBtn: "แสดงหน้าจอให้พนักงาน"
   }
 };
 
 let currentLang = localStorage.getItem('lang') || 'vi';
-const CASHIER_SENTENCE = "我要繳費，條碼在這裡。"; // Always Chinese
-
-function t(key) {
-  return i18n[currentLang]?.[key] || i18n.vi[key] || key;
-}
+let direction = 'tw'; // tw = Taiwan to Vietnam
+const RATE = 800; // 1 TWD = 800 VND
+const FEE = 150;
 
 function setLang(lang) {
   currentLang = lang;
   localStorage.setItem('lang', lang);
-  applyTranslations();
-  document.querySelectorAll('.lang-switch button').forEach(b => {
-    b.classList.toggle('active', b.dataset.lang === lang);
-  });
+  applyI18n();
+  renderLangButtons();
 }
 
-function applyTranslations() {
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    el.textContent = t(el.dataset.i18n);
-  });
+function applyI18n() {
+  const t = i18n[currentLang] || i18n.vi;
+  const el = (id, text) => { const e = document.getElementById(id); if (e) e.textContent = text; };
+  
+  el('sendBtn', t.sendNow);
+  el('subtitle', t.subtitle);
+  el('title', t.exchangeTitle);
+  el('youPayLabel', t.youPay);
+  el('feeLabel', t.fee);
+  el('receiveLabel', t.receive);
+  el('rateLabel', t.rate);
+  el('amountLabel', t.amountLabel);
+  el('dirTW', t.dirTW);
+  el('dirVN', t.dirVN);
+  const lockBtn = document.querySelector('.btn-primary[onclick="lockQuote()"]');
+  if (lockBtn) lockBtn.textContent = t.lock;
+  el('payTitle', t.payTitle);
+  el('countdownLabel', t.countdownLabel);
+  el('showBtn', t.showBtn);
 }
 
-// Mock exchange rates
-const rates = { twToVn: 780, vnToTw: 0.00128 };
-let locked = false;
-
-function updateExchange(dir = 'twToVn') {
-  const amount = dir === 'twToVn' ? 10000 : 1000000;
-  const fee = 150;
-  const receive = dir === 'twToVn' ? Math.round(amount * rates.twToVn) : Math.round(amount * rates.vnToTw);
-  document.getElementById('you-pay-amount').textContent = amount.toLocaleString();
-  document.getElementById('fee-amount').textContent = `NT$${fee}`;
-  document.getElementById('receive-amount').textContent = receive.toLocaleString();
-  document.getElementById('currency-from').textContent = dir === 'twToVn' ? 'NT$' : 'VND';
-  document.getElementById('currency-to').textContent = dir === 'twToVn' ? 'VND' : 'NT$';
+function renderLangButtons() {
+  const container = document.getElementById('langSwitch');
+  if (!container) return;
+  const langs = [
+    { code: 'vi', label: 'VI' },
+    { code: 'en', label: 'EN' },
+    { code: 'zh-TW', label: '繁' },
+    { code: 'id', label: 'ID' },
+    { code: 'th', label: 'TH' }
+  ];
+  container.innerHTML = langs.map(l => 
+    `<button class="${currentLang === l.code ? 'active' : ''}" onclick="setLang('${l.code}')">${l.label}</button>`
+  ).join('');
 }
 
-// Countdown (mock 28 min)
-let remaining = 28 * 60;
-function updateCountdown() {
+function calcExchange() {
+  const input = document.getElementById('amountInput');
+  if (!input) return;
+  let amount = parseFloat(input.value) || 0;
+  let youPay, receive;
+  
+  if (direction === 'tw') {
+    youPay = amount;
+    receive = (amount - FEE) * RATE;
+    document.getElementById('youPay').textContent = `NT$ ${youPay.toLocaleString()}`;
+    document.getElementById('receiveAmount').textContent = `${Math.max(0, receive).toLocaleString()} VND`;
+  } else {
+    // Simplified reverse
+    youPay = Math.ceil((amount / RATE) + FEE);
+    receive = amount;
+    document.getElementById('youPay').textContent = `NT$ ${youPay.toLocaleString()}`;
+    document.getElementById('receiveAmount').textContent = `${receive.toLocaleString()} VND`;
+  }
+}
+
+function setDirection(dir) {
+  direction = dir;
+  document.getElementById('dirTW').className = dir === 'tw' ? 'btn-primary' : '';
+  document.getElementById('dirVN').className = dir === 'vn' ? 'btn-primary' : '';
+  document.getElementById('dirTW').style.background = dir === 'tw' ? '' : '#333';
+  document.getElementById('dirVN').style.background = dir === 'vn' ? '' : '#333';
+  calcExchange();
+}
+
+function lockQuote() {
+  alert('Báo giá đã khóa. Chuyển đến thanh toán.');
+  location.href = 'payment.html';
+}
+
+// Countdown for payment page
+function startCountdown() {
   const el = document.getElementById('countdown');
   if (!el) return;
-  const m = Math.floor(remaining / 60);
-  const s = remaining % 60;
-  el.textContent = `${m}:${s.toString().padStart(2,'0')}`;
-  el.className = 'countdown ' + (m < 5 ? 'red' : m < 30 ? 'orange' : '');
-  if (remaining > 0) remaining--;
+  let seconds = 29 * 60 + 59; // under 30 min orange
+  const timer = setInterval(() => {
+    seconds--;
+    if (seconds < 0) { clearInterval(timer); el.textContent = '00:00'; el.className = 'countdown red'; return; }
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    el.textContent = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+    if (seconds < 5 * 60) el.className = 'countdown red';
+    else if (seconds < 30 * 60) el.className = 'countdown orange';
+  }, 1000);
 }
 
-// Barcodes
-function renderBarcodes() {
-  const codes = ['151001K5G', '00MRT261001ARMJK', '035782000001150'];
-  codes.forEach((code, i) => {
-    const svg = document.getElementById(`barcode-${i}`);
-    if (svg && window.JsBarcode) {
-      JsBarcode(svg, code, { format: "CODE39", width: 1.5, height: 50, displayValue: false, margin: 0 });
-    }
-  });
-}
-
-// Admin mock data
+// Admin mock data - urgent first
 const mockOrders = [
-  { id: 'TP20251227001', status: 'overdue', expires: '19:50', slip: '10:50', customer: 'Nguyen A', amount: 5000 },
-  { id: 'TP20251227002', status: 'expiring', expires: '20:10', slip: '11:10', customer: 'Tran B', amount: 12000 },
-  { id: 'TP20251227003', status: 'waiting', expires: '21:00', slip: '12:00', customer: 'Le C', amount: 8000 },
-  { id: 'TP20251227004', status: 'reported', expires: '19:30', slip: '10:30', customer: 'Pham D', amount: 3000 }
+  { code: 'TP-20261228-001', customer: 'Nguyen Van A', amount: 'NT$ 5,000', status: 'Quá hạn', urgent: true, action: 'Nhắc khách' },
+  { code: 'TP-20261228-002', customer: 'Tran Thi B', amount: 'NT$ 2,000', status: 'Sắp hết hạn', urgent: true, action: 'Tạo TwPay Card' },
+  { code: 'TP-20261228-003', customer: 'Le Van C', amount: 'NT$ 10,000', status: 'Chờ gửi mã', urgent: false, action: 'Xác nhận đã nhận tiền' },
+  { code: 'TP-20261228-004', customer: 'Pham Van D', amount: 'NT$ 1,500', status: 'Khách báo đã trả', urgent: true, action: 'Xác nhận đã nhận tiền' }
 ];
 
-function renderQueue() {
-  const q = document.getElementById('queue-list');
+function renderAdminQueue() {
+  const q = document.getElementById('queue');
   if (!q) return;
   q.innerHTML = mockOrders.map(o => `
-    <div class="queue-item ${o.status}" onclick="selectOrder('${o.id}')">
-      <strong>${o.id}</strong><br>
-      <small>${o.customer} · NT$${o.amount.toLocaleString()}</small>
+    <div class="order-item ${o.urgent ? 'urgent' : ''}" onclick="showOrder('${o.code}')">
+      <div>
+        <div class="order-code">${o.code}</div>
+        <div style="font-size:0.85rem; opacity:0.7;">${o.customer} · ${o.amount}</div>
+      </div>
+      <div>
+        <span style="background:#333; padding:0.3rem 0.6rem; border-radius:12px; font-size:0.8rem;">${o.status}</span>
+        <button class="btn-primary" style="padding:0.4rem 0.8rem; font-size:0.85rem; margin-left:0.5rem;" onclick="event.stopPropagation(); alert('${o.action}')">${o.action}</button>
+      </div>
     </div>
   `).join('');
 }
 
-function selectOrder(id) {
-  const o = mockOrders.find(x => x.id === id);
+function showOrder(code) {
+  const o = mockOrders.find(x => x.code === code);
   if (!o) return;
-  document.getElementById('order-id').textContent = o.id;
-  document.getElementById('slip-time').textContent = o.slip;
-  document.getElementById('expire-time').textContent = o.expires;
-  document.getElementById('order-customer').textContent = o.customer;
-  document.getElementById('order-amount').textContent = `NT$${o.amount.toLocaleString()}`;
-  // Dynamic button
-  const btn = document.getElementById('main-action');
-  if (o.status === 'waiting') { btn.textContent = t('createCard'); btn.className = 'action-btn btn-primary'; }
-  else if (o.status === 'reported') { btn.textContent = t('confirmReceived'); btn.className = 'action-btn btn-success'; }
-  else { btn.textContent = t('remind'); btn.className = 'action-btn btn-warn'; }
+  document.getElementById('orderDetail').style.display = 'block';
+  document.getElementById('detailCode').textContent = 'Mã đơn: ' + code;
+  document.getElementById('dCustomer').textContent = o.customer;
+  document.getElementById('dAmount').textContent = o.amount;
+  document.getElementById('dStatus').textContent = o.status;
+  document.getElementById('actionBtn').textContent = o.action;
+  document.getElementById('pendingTasks').textContent = 'Việc còn thiếu: ' + (o.action === 'Tạo TwPay Card' ? 'Tạo thẻ thanh toán' : 'Xác nhận thanh toán');
 }
 
 // Init
 document.addEventListener('DOMContentLoaded', () => {
-  // Lang buttons
-  document.querySelectorAll('.lang-switch button').forEach(b => {
-    b.addEventListener('click', () => setLang(b.dataset.lang));
-  });
-  setLang(currentLang);
-
-  updateExchange('twToVn');
-  document.querySelectorAll('.direction-toggle button').forEach(b => {
-    b.addEventListener('click', () => {
-      document.querySelectorAll('.direction-toggle button').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      updateExchange(b.dataset.dir);
-    });
-  });
-
-  setInterval(updateCountdown, 1000);
-  renderBarcodes();
-  renderQueue();
-  if (mockOrders.length) selectOrder(mockOrders[0].id);
-
-  // Rate limit mock log
-  console.log('[Security] Rate limit: 3 req/hour/IP (server-side recommended)');
-  console.log('[Security] Admin log enabled (localStorage mock)');
+  renderLangButtons();
+  applyI18n();
+  
+  const input = document.getElementById('amountInput');
+  if (input) {
+    input.addEventListener('input', calcExchange);
+    calcExchange();
+  }
+  
+  startCountdown();
+  renderAdminQueue();
 });
-
-// Export for admin page
-window.t = t;
-window.setLang = setLang;
-window.selectOrder = selectOrder;

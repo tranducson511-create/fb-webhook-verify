@@ -7,39 +7,43 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav>
-    <a href="index.html" data-i18n="home">Trang chủ</a>
-    <a href="exchange.html" data-i18n="exchange">Đổi tiền</a>
-    <a href="payment.html" data-i18n="payment">Thẻ thanh toán</a>
-    <a href="admin.html" data-i18n="admin">Admin</a>
-    <select id="lang">
-      <option value="vi">Tiếng Việt</option>
-      <option value="en">English</option>
-      <option value="zh">繁體中文</option>
-      <option value="id">Bahasa Indonesia</option>
-      <option value="th">ภาษาไทย</option>
-    </select>
-  </nav>
-  <main class="exchange">
-    <h1 data-i18n="exchangeTitle">Đổi tiền</h1>
-    <div class="direction">
-      <button id="dir-tw-vn" class="active" data-i18n="twToVn">Đài → Việt</button>
-      <button id="dir-vn-tw" data-i18n="vnToTw">Việt → Đài</button>
+  <div class="lang-switch" id="langSwitch"></div>
+  <div style="padding:1rem; text-align:center;">
+    <a href="index.html" style="color:var(--neon-purple);">← Về trang chủ</a>
+  </div>
+  
+  <div class="exchange-container">
+    <h2 style="text-align:center; margin-bottom:1rem;" id="title">Đổi tiền</h2>
+    
+    <div class="big-amount" id="receiveAmount">0 VND</div>
+    <p style="text-align:center; opacity:0.7;" id="receiveLabel">Người nhận sẽ nhận</p>
+    
+    <div class="row">
+      <span id="youPayLabel">Bạn trả</span>
+      <span id="youPay">NT$ 0</span>
     </div>
-    <div class="amount-large" id="you-pay">10,150 NT$</div>
-    <div class="labels">
-      <span data-i18n="youPay">Bạn trả</span>
-      <span data-i18n="fee">Phí NT$150</span>
-      <span id="recipient-amount" style="font-weight:bold; font-size:1.2rem;">8,200,000 ₫</span>
-      <span data-i18n="recipient">Người nhận</span>
+    <div class="row">
+      <span class="fee" id="feeLabel">Phí dịch vụ</span>
+      <span class="fee">NT$ 150</span>
     </div>
-    <div class="quote-lock">
-      <button id="lock-quote" data-i18n="lockQuote">Khóa báo giá</button>
-      <span id="quote-status" data-i18n="quoteOpen">Báo giá mở</span>
+    <div class="row">
+      <span id="rateLabel">Tỷ giá khóa</span>
+      <span id="rate">1 TWD = 800 VND</span>
     </div>
-    <div id="rate-info">Tỷ giá demo: 1 NT$ ≈ 820 VND · Phí cố định NT$150</div>
-    <p style="margin-top:1rem; color:#888; font-size:0.9rem;">Click số tiền lớn để đổi (demo). Khóa báo giá để giữ tỷ giá.</p>
-  </main>
+    
+    <div style="margin:1.5rem 0;">
+      <label id="amountLabel">Số tiền gửi (TWD)</label>
+      <input type="number" id="amountInput" value="1000" style="width:100%; padding:0.8rem; margin-top:0.5rem; border-radius:8px; border:1px solid #555; background:#111; color:white; font-size:1.2rem;">
+    </div>
+    
+    <div style="display:flex; gap:1rem; margin:1rem 0;">
+      <button id="dirTW" class="btn-primary" style="flex:1; padding:0.8rem;" onclick="setDirection('tw')">Đài → Việt</button>
+      <button id="dirVN" style="flex:1; padding:0.8rem; background:#333; color:white; border:none; border-radius:50px; cursor:pointer;" onclick="setDirection('vn')">Việt → Đài</button>
+    </div>
+    
+    <button class="btn-primary" style="width:100%;" onclick="lockQuote()">Khóa báo giá & Tiếp tục</button>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
