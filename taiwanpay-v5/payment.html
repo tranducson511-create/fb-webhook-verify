@@ -16,7 +16,7 @@
   <div class="payment-card">
     <h3 id="payTitle">Đưa màn hình cho nhân viên</h3>
     
-    <div class="barcodes" id="barcodes">
+    <div class="barcodes">
       <svg id="bc1"></svg>
       <svg id="bc2"></svg>
       <svg id="bc3"></svg>
@@ -24,7 +24,7 @@
     
     <div class="chinese-text">我要繳費，條碼在這裡。</div>
     
-    <div class="countdown" id="countdown">29:59</div>
+    <div class="countdown" id="countdown">29:45</div>
     <p style="font-size:0.9rem; color:#666;" id="countdownLabel">Thời gian còn lại</p>
     
     <button class="btn-white" id="showBtn">Đưa màn hình cho nhân viên</button>
@@ -32,10 +32,9 @@
 
   <script src="app.js"></script>
   <script>
-    // Generate barcodes
-    JsBarcode("#bc1", "151001K5G", { format: "CODE39", width: 2, height: 50, displayValue: true });
-    JsBarcode("#bc2", "00MRT261001ARMJK", { format: "CODE39", width: 1.5, height: 50, displayValue: true });
-    JsBarcode("#bc3", "035782000001150", { format: "CODE39", width: 1.5, height: 50, displayValue: true });
+    JsBarcode("#bc1", "151001K5G", { format: "CODE39", width: 2, height: 50, displayValue: true, fontSize: 12 });
+    JsBarcode("#bc2", "00MRT261001ARMJK", { format: "CODE39", width: 1.4, height: 50, displayValue: true, fontSize: 11 });
+    JsBarcode("#bc3", "035782000001150", { format: "CODE39", width: 1.4, height: 50, displayValue: true, fontSize: 11 });
   </script>
 </body>
 </html>

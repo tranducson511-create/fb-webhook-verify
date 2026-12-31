@@ -1,5 +1,5 @@
 // TaiwanPay V5 - app.js
-// Language separated from logic
+// Language separated from logic. Cashier sentence always Traditional Chinese.
 
 const i18n = {
   vi: {
@@ -85,8 +85,8 @@ const i18n = {
 };
 
 let currentLang = localStorage.getItem('lang') || 'vi';
-let direction = 'tw'; // tw = Taiwan to Vietnam
-const RATE = 800; // 1 TWD = 800 VND
+let direction = 'tw';
+const RATE = 800;
 const FEE = 150;
 
 function setLang(lang) {
@@ -110,7 +110,7 @@ function applyI18n() {
   el('amountLabel', t.amountLabel);
   el('dirTW', t.dirTW);
   el('dirVN', t.dirVN);
-  const lockBtn = document.querySelector('.btn-primary[onclick="lockQuote()"]');
+  const lockBtn = document.querySelector('button[onclick="lockQuote()"]');
   if (lockBtn) lockBtn.textContent = t.lock;
   el('payTitle', t.payTitle);
   el('countdownLabel', t.countdownLabel);
@@ -136,19 +136,15 @@ function calcExchange() {
   const input = document.getElementById('amountInput');
   if (!input) return;
   let amount = parseFloat(input.value) || 0;
-  let youPay, receive;
   
   if (direction === 'tw') {
-    youPay = amount;
-    receive = (amount - FEE) * RATE;
-    document.getElementById('youPay').textContent = `NT$ ${youPay.toLocaleString()}`;
-    document.getElementById('receiveAmount').textContent = `${Math.max(0, receive).toLocaleString()} VND`;
-  } else {
-    // Simplified reverse
-    youPay = Math.ceil((amount / RATE) + FEE);
-    receive = amount;
-    document.getElementById('youPay').textContent = `NT$ ${youPay.toLocaleString()}`;
+    const receive = Math.max(0, (amount - FEE) * RATE);
+    document.getElementById('youPay').textContent = `NT$ ${amount.toLocaleString()}`;
     document.getElementById('receiveAmount').textContent = `${receive.toLocaleString()} VND`;
+  } else {
+    const youPay = Math.ceil((amount / RATE) + FEE);
+    document.getElementById('youPay').textContent = `NT$ ${youPay.toLocaleString()}`;
+    document.getElementById('receiveAmount').textContent = `${amount.toLocaleString()} VND`;
   }
 }
 
@@ -166,34 +162,32 @@ function lockQuote() {
   location.href = 'payment.html';
 }
 
-// Countdown for payment page
 function startCountdown() {
   const el = document.getElementById('countdown');
   if (!el) return;
-  let seconds = 29 * 60 + 59; // under 30 min orange
+  let seconds = 29 * 60 + 45;
   const timer = setInterval(() => {
     seconds--;
     if (seconds < 0) { clearInterval(timer); el.textContent = '00:00'; el.className = 'countdown red'; return; }
     const m = Math.floor(seconds / 60);
     const s = seconds % 60;
     el.textContent = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
-    if (seconds < 5 * 60) el.className = 'countdown red';
-    else if (seconds < 30 * 60) el.className = 'countdown orange';
+    el.className = seconds < 5 * 60 ? 'countdown red' : 'countdown orange';
   }, 1000);
 }
 
-// Admin mock data - urgent first
 const mockOrders = [
-  { code: 'TP-20261228-001', customer: 'Nguyen Van A', amount: 'NT$ 5,000', status: 'Quá hạn', urgent: true, action: 'Nhắc khách' },
-  { code: 'TP-20261228-002', customer: 'Tran Thi B', amount: 'NT$ 2,000', status: 'Sắp hết hạn', urgent: true, action: 'Tạo TwPay Card' },
-  { code: 'TP-20261228-003', customer: 'Le Van C', amount: 'NT$ 10,000', status: 'Chờ gửi mã', urgent: false, action: 'Xác nhận đã nhận tiền' },
-  { code: 'TP-20261228-004', customer: 'Pham Van D', amount: 'NT$ 1,500', status: 'Khách báo đã trả', urgent: true, action: 'Xác nhận đã nhận tiền' }
+  { code: 'TP-20261231-001', customer: 'Nguyen Van A', amount: 'NT$ 5,000', status: 'Quá hạn', urgent: true, action: 'Nhắc khách', missing: 'Nhắc khách thanh toán' },
+  { code: 'TP-20261231-002', customer: 'Tran Thi B', amount: 'NT$ 2,000', status: 'Sắp hết hạn', urgent: true, action: 'Tạo TwPay Card', missing: 'Tạo thẻ thanh toán' },
+  { code: 'TP-20261231-003', customer: 'Le Van C', amount: 'NT$ 10,000', status: 'Chờ gửi mã', urgent: false, action: 'Xác nhận đã nhận tiền', missing: 'Xác nhận biên lai' },
+  { code: 'TP-20261231-004', customer: 'Pham Van D', amount: 'NT$ 1,500', status: 'Khách báo đã trả', urgent: true, action: 'Xác nhận đã nhận tiền', missing: 'Xác nhận thanh toán' }
 ];
 
 function renderAdminQueue() {
   const q = document.getElementById('queue');
   if (!q) return;
-  q.innerHTML = mockOrders.map(o => `
+  const sorted = [...mockOrders].sort((a, b) => (b.urgent - a.urgent));
+  q.innerHTML = sorted.map(o => `
     <div class="order-item ${o.urgent ? 'urgent' : ''}" onclick="showOrder('${o.code}')">
       <div>
         <div class="order-code">${o.code}</div>
@@ -216,10 +210,9 @@ function showOrder(code) {
   document.getElementById('dAmount').textContent = o.amount;
   document.getElementById('dStatus').textContent = o.status;
   document.getElementById('actionBtn').textContent = o.action;
-  document.getElementById('pendingTasks').textContent = 'Việc còn thiếu: ' + (o.action === 'Tạo TwPay Card' ? 'Tạo thẻ thanh toán' : 'Xác nhận thanh toán');
+  document.getElementById('pendingTasks').textContent = 'Việc còn thiếu: ' + o.missing;
 }
 
-// Init
 document.addEventListener('DOMContentLoaded', () => {
   renderLangButtons();
   applyI18n();

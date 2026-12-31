@@ -12,11 +12,9 @@
     <span id="adminUser">Admin</span>
   </div>
   
-  <div class="admin-queue" id="queue">
-    <!-- Orders injected by JS -->
-  </div>
+  <div class="admin-queue" id="queue"></div>
   
-  <div id="orderDetail" style="display:none; padding:1rem; max-width:900px; margin:0 auto;">
+  <div id="orderDetail" style="display:none; padding:1rem; max-width:960px; margin:0 auto;">
     <h3 id="detailCode">Mã đơn: ---</h3>
     <div class="admin-columns">
       <div class="col">
@@ -24,13 +22,13 @@
         <p>Khách: <span id="dCustomer">---</span></p>
         <p>Số tiền: <span id="dAmount">---</span></p>
         <p>Trạng thái: <span id="dStatus">---</span></p>
-        <p>Trên phiếu: <strong>19:50</strong></p>
-        <p>Hết hạn: <strong>10:50</strong></p>
+        <p>Trên phiếu: <strong>19:50</strong> &nbsp;|&nbsp; Hết hạn: <strong>10:50</strong></p>
       </div>
       <div class="col">
         <h4>Ảnh gốc (Admin)</h4>
-        <div style="background:#222; height:150px; display:flex; align-items:center; justify-content:center; border-radius:8px;">
+        <div style="background:#222; height:150px; display:flex; align-items:center; justify-content:center; border-radius:8px; position:relative;">
           Ảnh biên lai gốc
+          <div style="position:absolute; bottom:8px; right:8px; font-size:0.7rem; opacity:0.5; transform:rotate(-15deg);">go-vn</div>
         </div>
         <p style="margin-top:0.5rem; font-size:0.8rem; opacity:0.6;">Watermark go-vn chỉ admin thấy</p>
       </div>
@@ -39,7 +37,7 @@
         <button class="btn-primary" style="width:100%; margin-bottom:0.5rem;" id="actionBtn">Tạo TwPay Card</button>
         <button style="width:100%; padding:0.6rem; background:#333; color:white; border:none; border-radius:8px; margin-bottom:0.5rem;" onclick="alert('Đã trừ 2 phút')">Trừ 2 phút</button>
         <button style="width:100%; padding:0.6rem; background:#555; color:white; border:none; border-radius:8px;" onclick="alert('Đã nhắc khách')">Nhắc khách</button>
-        <p style="margin-top:1rem; font-size:0.85rem;" id="pendingTasks">Việc còn thiếu: Xác nhận biên lai</p>
+        <p style="margin-top:1rem; font-size:0.85rem; color:#ffaa00;" id="pendingTasks">Việc còn thiếu: Xác nhận biên lai</p>
       </div>
     </div>
   </div>
